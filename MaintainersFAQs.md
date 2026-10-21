@@ -74,6 +74,18 @@ application store for software maintainers.
   of the clique and its uni-lateral arbitrary
   decisions.
 
+**Question**:
+  *Why the AUR is bad and I should not use it?*
+
+**Anwer**:
+  The AUR has been designed for abuse in mind.
+  Molesters are able to falsely claim other
+  people's work is not functioning without
+  having to provide any proof about it, there is
+  no public way of checking user's behavior
+  and the Ur proves there's no really no
+  reason to have anything comparable to a
+  *trusted user*.
 
 **Question**:
   *Is there anybody I can trust?*
