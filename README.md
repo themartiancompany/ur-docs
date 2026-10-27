@@ -35,15 +35,17 @@
 Here follows an index for the Ur documentation.
 
 - [Architecture](
-    Architecture.md)
+    Architecture.md),
+- [Implementations](
+    Implementations.md),
 - [Package Management](
-    PackageManagement.md)
+    PackageManagement.md),
 - [Store model](
-    StoreModel.md)
+    StoreModel.md),
 - [Universal Recipes](
-    UniversalRecipes.md)
+    UniversalRecipes.md),
 - [Use cases](
-    UseCases.md)
+    UseCases.md).
 
 Here's some
 [FAQs](
