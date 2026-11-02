@@ -45,6 +45,11 @@ retrieve mechanism provided by the
   https://github.com/themartiancompany/fur),
 by means of calling the `fur` command.
 
+The `fur` depends on the `git` and the
+[`gur`](
+  https://github.com/themartiancompany/gur)
+programs to retrieve packages.
+
 ## Namespacing
 
 Differently than from on a classical system package
