@@ -25,7 +25,9 @@ Internally, the `ur` is written to be
 modular, so that it can be easily adapted
 to work with any pre-existing package maanger.
 The default and main backend is for the
-`inteppacman` package manager, which is a
+[`inteppacman`](
+  https://github.com/themartiancompany/inteppacman)
+package manager, which is a
 pacman extension with support for handling
 Android applications, specifically the
 [pacman tree published and mantained](
@@ -36,6 +38,12 @@ user-level management.
 
 Cross-platform support and user-level management
 code comes from the Termux and MSYS2/MinGW projects.
+
+The Ur has available a fallback binary package
+retrieve mechanism provided by the
+[Fallback User Repository](
+  https://github.com/themartiancompany/fur),
+by means of calling the `fur` command.
 
 ## Namespacing
 
