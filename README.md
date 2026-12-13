@@ -45,7 +45,9 @@ Here follows an index for the Ur documentation.
 - [Universal Recipes](
     UniversalRecipes.md),
 - [Use cases](
-    UseCases.md).
+    UseCases.md),
+- [Program manuals](
+    https://themartiancompany/github.io/ur-man).
 
 Here's some
 [FAQs](
