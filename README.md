@@ -47,7 +47,7 @@ Here follows an index for the Ur documentation.
 - [Use cases](
     UseCases.md),
 - [Program manuals](
-    https://themartiancompany/github.io/ur-man).
+    https://themartiancompany.github.io/ur-man).
 
 Here's some
 [FAQs](
