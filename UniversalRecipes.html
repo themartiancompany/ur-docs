@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Universal Recipes - Ur user repository documentation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <meta
+    property="og:type"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:card"
+    content="summary"
+  />
+  <meta
+    property="og:title"
+    content="Universal Recipes - Ur application store documentation"
+  />
+  <meta
+    property="og:description"
+    content="Ur undeletable application store Universal recipe (cross-platform, parametric PKGBUILD)."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/ur-docs/UniversalRecipes.html"
+  />
+  <meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/themartiancompany/ur-data/6e91ae9528911958fe859c8e99c214ee7fac0d40/ur-overlappin.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1 id="universal-recipes">Universal Recipes</h1>
+<p>Ur <a href="https://wiki.archlinux.org/title/PKGBUILD">PKGBUILD</a>s
+are also called <em>universal recipes</em>, because they are supposed to
+run on all Life and DogeOS supported base platforms, such as GNU/Linux,
+Android and Windows.</p>
+<p>In particular, this makes Ur recipes seamlessly compatible with <a
+href="https://archlinux.org">Arch Linux</a>, with the Pacman-based <a
+href="https://termux.dev">Termux</a> Android runtime environment and
+with the <a href="https://msys2.org">MSYS2</a> Windows runtime
+environments, given they are built using <a
+href="https://github.com/themartiancompany/reallymakepkg"><code>reallymakepkg</code></a>.
+Support for macOS and iOS is currently to be set up manually and it has
+been tested in the <a
+href="https://github.com/ish-app/ish"><code>ish</code></a> and <a
+href="https://github.com/homebrew/brew"><code>brew</code></a>
+environments.</p>
+<p>While Ur recipes and packages are compatible with the all of the
+above platforms, at least Arch Linux developers explicitly forbid
+publishing on their repos recipes which are compatible with many
+operating systems or platforms at once.</p>
+<p>For Termux it has been instead under evaluation <a
+href="https://github.com/termux-user-repository/tur/issues/1486">merging
+the Tur into the Ur</a> but it’s now on hold.</p>
+<p>Ur authors see hard the above projects will hardly support the
+application store directly, unless they are gonna make it their default,
+as its unique properties (i.e. <a
+href="https://github.com/themartiancompany/evmfs-docs/blob/master/README.html">undeletability</a>,
+permissionlessness, cross-platform support) makes from their point of
+view inevitable that the Ur will eventually become the main publishing
+mechanism for computer applications on the internet, as it is orders of
+magnitude more reliable and cheaper than any other existing way of
+publishing content on the internet.</p>
+<h2 id="differences-with-pkgbuilds">Differences with
+<code>PKGBUILD</code>s</h2>
+<p>While one can indeed publish standard normal <code>PKGBUILD</code>s
+as Universal Recipes on the Ur, it is highly suggested the following
+general rules are respected.</p>
+<h3 id="dogeos-coding-style">DogeOS coding style</h3>
+<p>Universal recipes are expected to respect <a
+href="https://github.com/themartiancompany/dogeos-coding-style">DogeOS
+coding style</a> for greater code readability on smartphones and
+portrait views.</p>
+<h3 id="mandatory-fields">Mandatory fields</h3>
+<p>For better syntax highlighting the following convention is generally
+suggested for adoption when writing the now mandatory
+<code>pkgbase</code>; the <code>pkgname</code> variable is also
+generally intended as an array and treated as such.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">_pkg</span><span class="op">=</span>package-name</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">pkgbase</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${_pkg}</span><span class="st">&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">pkgname</span><span class="op">=</span><span class="va">(</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;</span><span class="va">${_pkg}</span><span class="st">&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">)</span></span></code></pre></div>
+<h3 id="switches">Switches</h3>
+<p>Generally speaking, cross-platform changes which are currently not
+handled automatically by <a
+href="https://github.com/themartiancompany">Reallymakepkg</a>, the
+recipes do make large use of build switches set through bash variables
+of the form <code>_variable_name</code>, usually of boolean
+(<code>true</code>, <code>false</code>) or general string types.</p>
+<p>Switches must be generally be overridable and their value is usually
+auto-detected from the running system.</p>
+<p>Common switches are:</p>
+<ul>
+<li><p><code>_evmfs</code> (<code>bool</code>): Retrieve resources from
+the EVMFS.</p></li>
+<li><p><code>_git</code> (<code>bool</code>): Whether to use Git to
+retrieve Git repositories; the presence of this switch depends on the
+fact platforms like Github and Gitlab do offer tarballs (archive
+files).</p></li>
+<li><p><code>_docs</code> (<code>bool</code>): Whether to build the
+documentation packages.</p></li>
+</ul>
+<h3 id="common-variables">Common variables</h3>
+<p>Some switches enable the evaluation of switch-specific variables:</p>
+<ul>
+<li><p><code>_git_service</code> (<code>string</code>): Common value for
+this variable are <code>gitlab</code> and <code>github</code>.</p></li>
+<li><p><code>_tag_name</code> (<code>string</code>): Usually either
+“pkgver” or “commit”</p></li>
+<li><p><code>_tag</code> (<code>string</code>): By default the value of
+the <code>pkgver</code> or <code>_commit</code> variables</p></li>
+<li><p><code>_ns</code> (<code>string</code>): Namespace name (for Git,
+EVMFS).</p></li>
+</ul>
+<h3 id="cross-platform-variables">Cross-platform variables</h3>
+<p>Being Universal Recipes cross-platform, variables are used to tell
+<code>makepkg</code> which compilers and library to build against on a
+given base operating system. This is done usually by using the variables
+described in the following. In time some or all of these variables will
+be eventually auto-detected by <code>reallymakepkg</code>. For specific
+documentation about which runtime variables to set and which
+<code>depends</code> and <code>makedepends</code> are to be set in an
+Universal recipe to enable specific OSes C programs compiling, consult
+<code>reallymakepkg</code> <a
+href="https://github.com/themartiancompany/reallymakepkg">documentation</a>.</p>
+<ul>
+<li><p><code>_libc</code> (<code>string</code>): On GNU/Linux it’s
+usually <code>glibc</code>, on Android it’s <code>ndk-sysroot</code>, on
+Windows <code>glibc</code>.</p></li>
+<li><p><code>_compiler</code> (<code>string</code>): The C compiler. On
+GNU/Linux usually <code>gcc</code>, on Android <code>clang</code> and on
+Windows <code>gcc</code>.</p></li>
+<li><p><code>_libcompiler</code> (<code>string</code>): The C compiler
+library. On GNU/Linux usually <code>gcc-libs</code> (more recently also
+<code>libgcc</code>), on Android <code>llvm-libs</code> and on Windows
+same as GNU.</p></li>
+<li><p><code>_libc_headers</code> (<code>string</code>): This is Windows
+specific at the moment and it must have value
+<code>msys2-w32api-headers</code>.</p></li>
+</ul>
+<h2 id="packaging-guidelines">Packaging guidelines</h2>
+<p>Ur publishers should make sure to respect the following packaging
+guidelines in order to streamline applications public and private
+security and quality assurance reviewing:</p>
+<ul>
+<li>all package resources must be stored on the <a
+href="https://github.com/themartiancompany">EVMFS</a>;</li>
+<li>packages should be <a
+href="https://github.com/themartiancompany/gur">Gur</a>-compatible; in
+practice this means:
+<ul>
+<li>for a package called <code>package</code> its repository name on
+Github/Gitlab should be <code>package-ur</code>;</li>
+<li>recipes directories must contain continuous integration
+configuration and build files for at least one online continuous
+integration system (for example Gitlab or Github); displayed platform
+compatibility on the store, except when set manually, is automatically
+determined on whether the program package includes those files and
+builds on one of those services;</li>
+</ul></li>
+</ul>
+<h3 id="language-specific-rules">Language-specific rules</h3>
+<h4 id="javascript-modules">Javascript modules</h4>
+<p>Given a Node.js module library called <code>example-library</code>,
+the correspondent package should have name
+<code>nodejs-example-library</code>.</p>
+<p>Given a Node.js module <code>example-program</code> contains a
+program with the same name, then the correspondent program should be
+called <code>example-program</code>.</p>
+<p>Whenever possible or whenever not managed through, the
+<code>example-program</code> module must be symlinked or installed to
+<code>/usr/lib/example-program</code> or
+<code>/usr/lib/example-program/nodejs</code>; the reason for the above
+is to allow the <a
+href="https://github.com/themartiancompany/crash-js">Crash
+Javascript</a>‘s <code>_require</code> function to seamlessly load
+modules either from Node.js modules’ directory or from system libraries’
+directory directly.</p>
+<p>For reference you can consult the <a
+href="https://github.com/themartiancompany/evm-wallet-ur"><code>evm-wallet</code></a>
+or <a
+href="https://github.com/themartiancompany/nodejs-ethers-ur"><code>nodejs-ethers</code></a>
+recipes.</p>
+<h2 id="examples">Examples</h2>
+<p>For an updated reference Universal Recipe <code>PKGBUILD</code> you
+can consult the one for the <a
+href="https://github.com/themartiancompany/evmfs-ur"><code>evmfs</code></a>.</p>
+<p>As you notice most of the extra code compared to a regular
+<code>PKGBUILD</code> is exclusively relative to mantaining the recipe
+compatible with systems who do not have available the <code>evmfs</code>
+command, so one of the vanilla base operating systems without any HIP
+component installed.</p>
+<p>Whenever this retro-compatibility requirement can be omitted, for
+example for all the software which is not distributed through HTTP
+mirrors, you see the recipes are regular Arch Linux
+<code>PKGBUILD</code>s.</p>
+<h3
+id="compatibility-with-non-pacman-based-runtime-environment">Compatibility
+with non-Pacman based runtime environment</h3>
+<p>While foreseen in a future release, recipe compatibility with
+packagement systems such as <code>dpkg</code> and <code>rpm</code> is
+currently not implemented.</p>
+<p>Contributions are welcome.</p>
+</body>
+</html>

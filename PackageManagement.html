@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Package management - Ur application store documentation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:card"
+    content="summary"
+  />
+  <meta
+    property="og:title"
+    content="Package management - Ur application store documentation"
+  />
+  <meta
+    property="og:description"
+    content="Ur application store package management."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/ur-docs/PackageManagement.html"
+  />
+  <meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/themartiancompany/ur-data/6e91ae9528911958fe859c8e99c214ee7fac0d40/ur-overlappin.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1 id="package-management">Package management</h1>
+<p>Internally, the <code>ur</code> is written to be modular, so that it
+can be easily adapted to work with any pre-existing package maanger. The
+default and main backend is for the <a
+href="https://github.com/themartiancompany/inteppacman"><code>inteppacman</code></a>
+package manager, which is a pacman extension with support for handling
+Android applications, specifically the <a
+href="https://github.com/themartiancompany/pacman">pacman tree published
+and mantained</a> published and maintained by The Martian Company, which
+includes cross-platform support and user-level management.</p>
+<p>Cross-platform support and user-level management code comes from the
+Termux and MSYS2/MinGW projects.</p>
+<p>The Ur has available a fallback binary package retrieve mechanism
+provided by the <a
+href="https://github.com/themartiancompany/fur">Fallback User
+Repository</a>, by means of calling the <code>fur</code> command.</p>
+<p>The <code>fur</code> depends on the <code>git</code> and the <a
+href="https://github.com/themartiancompany/gur"><code>gur</code></a>
+programs to retrieve packages.</p>
+<h2 id="namespacing">Namespacing</h2>
+<p>Differently than from on a classical system package manager, on the
+Ur there is no unique correspondence between a <code>pkgbase</code> (a
+packages group name) and an Universal Recipe, as every publisher is
+allowed to publish an Universal Recipe for any given
+<code>pkgbase</code>.</p>
+<p>The main practical reason for this design has been to allow plurality
+in collaborative projects (suppose two maintainers disagree on the best
+way to package a program) and for users to select what they deem the
+best choice for their systems by themselves in an easy way, without
+necessarily having to impose one to everybody.</p>
+<p>The main theoretical reason is words are used to refer at concepts
+but at this time copyright allows for its holders to keep using the same
+words to refer to an ever different thing, so that in practice we are
+literally allowing for private groups to rent ownership of words’
+meaning, which is something barbaric and dystopian.</p>
+<p>It’s normally expected from humans that even when using the same
+words, they will always mean something different, maybe slightly
+different when one is lucky, but always different. At the same time
+that’s not to be expected from computers, which on the opposite are
+supposed to always interpret the same symbol the same way.</p>
+<p>As a consequence, what one must expect from a computer is that it
+will correctly be able to perform the correct entity linking, ie.
+pointing to the correct specific entity the user calls that way.</p>
+<p>In practice what it happens instead is computers talk all the time to
+an American companies cartel which the world has let itself be taken
+over from because nobody knew better.</p>
+<p>The Ur tries to bring just a little bit more of reason into this
+apocalyptic scenario by at the very least allowing one to have granted
+its right to talk its own language without an American company being
+able to impose an illegitimate form of censorship over how one
+talks.</p>
+<p>Since the Ur is permissionless and an arbitrary high amount of
+publishers can be available for any given package, in order for users to
+be able to select between legitimate publishers, filtering is currently
+provided in the form of a permissionless signing up fee, which can be
+adjusted in order for Ur users to correctly be able to process and
+identify the limited amount (just 10 billions) of humans on the
+planet.</p>
+</body>
+</html>

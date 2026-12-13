@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FAQs - Ur application store documentation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:card"
+    content="summary"
+  />
+  <meta
+    property="og:title"
+    content="FAQs - Ur application store documentation"
+  />
+  <meta
+    property="og:description"
+    content="Ur uncensorable and undeletable application store frequently Asked Questions."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/ur-docs/FAQs.html"
+  />
+  <meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/themartiancompany/ur-data/6e91ae9528911958fe859c8e99c214ee7fac0d40/ur-overlappin.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1 id="frequently-asked-questions-faqs">Frequently asked questions
+(FAQs)</h1>
+<p>Here follows a list of frequently asked questions about the <a
+href="https://github.com/themartiancompany/ur">Ur</a> application
+store.</p>
+<p><strong>Question</strong>: <em>I’m a software maintainer, why should
+I publish my packages on the Ur?</em></p>
+<p><strong>Answer</strong>: Because so you can fix and test packages on
+GNU/Linux, Android and Windows at the same time and your packages are
+all retro-compatible with Arch Linux, Termux and MSYS2/MINGW64.</p>
+<p>Also you get paid for your work.</p>
+<p>If you’re a publisher you may want to read the <a
+href="MaintainersFAQs">software maintainers FAQs</a>.</p>
+<p><strong>Question</strong>: *I’m a customer, why should I want to
+purchase software on the Ur?</p>
+<p><strong>Answer</strong>: Because packages whose build resources are
+hosted on the <a
+href="https://github.com/themartiancompany/evmfs">Ethereum Virtual
+Machine File System</a> can’t be taken down, so you’ll never lose access
+to the software you purchase, which will keep working virtually
+forever.</p>
+<p><strong>Question</strong>: <em>I’m an advanced Android user, why from
+a technical perspective should I want to use the Ur compared to another
+application store or package manager?</em></p>
+<p><strong>Answer</strong>: Because the Ur lets you manage and use your
+Android device same as your GNU/Linux computer; in particular <em>you
+can manage Android applications same way you manage your computer
+applications on a GNU/Linux computer</em>. This implies shared libraries
+and Android partial system applications upgrades.</p>
+<p><strong>Sub-question</strong>: <em>Why should I want to manage
+Android applications using a GNU/Linux package manager?</em></p>
+<p><strong>Answer</strong>: Because Android applications have
+dependencies, and currently you just don’t declare them. Think about
+your non-chrome phone browser, that doesn’t work without the System
+WebView package installed, still the phone functionality works without
+the WebView installed.</p>
+<p><strong>Question</strong>: <em>Is it true that applications and media
+can’t be taken off the store by anybody?</em></p>
+<p><strong>Answer</strong>: It is true.</p>
+</body>
+</html>

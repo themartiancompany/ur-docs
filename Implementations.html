@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Reference client implementations - Ur application store documentation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="summary_large_image"
+  />
+  <meta
+    name="twitter:card"
+    content="summary"
+  />
+  <meta
+    property="og:title"
+    content="Reference client implementations - Ur application store documentation"
+  />
+  <meta
+    property="og:description"
+    content="Reference Ur undeletable application store client implementations."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/ur-docs/Implementations.html"
+  />
+  <meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/themartiancompany/ur-data/6e91ae9528911958fe859c8e99c214ee7fac0d40/ur-overlappin.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1 id="implementations">Implementations</h1>
+<p>Same as other applications using the Crash libraries (<a
+href="https://github.com/themartiancompany/crash-bash">Crash Bash</a>
+and <a href="https://github.com/themartiancompany/crash-js">Crash
+Javascript</a>, some Ur components have multiple backends availability.
+The command-line program <code>ur</code> is available both in GNU Bash
+and in Javascript.</p>
+<p>The GNU Bash implementation is stable, Javascript port is in
+medium-phase stage of development.</p>
+<p>Similarly to most others <a
+href="https://github.com/themartiancompany/libevm">libEVM</a>
+applications the Ur is made up of a set of Solidity contracts, of their
+deployment configurations and of the native computer clients used to
+interact with the deployments.</p>
+<p>No work has been done to implement backends different from <a
+href="https://github.com/themartiancompany/evmfs">Ethereum Virtual
+MachineFile System</a> networks for mandatory package recipes.</p>
+<p>Of course package recipes resources such as download links are
+allowed to point to HTTP resources but eventual filters will be
+published to filter for EVMFS support for full undeletability automatic
+certification.</p>
+<p>Being the Ur a permissionless repository possibly subjected to an
+immense amount of spam, no package browsing or indexing functionalities
+have been made available directly through the main
+<code>UserRepository</code> contract.</p>
+<p>Those features are provided instead by the
+<code>PackagePublishers</code> contract to publishers and developers who
+have signed up as such on the <code>UserRepositoryPublishers</code>
+contract.</p>
+<p>It must be underlined that while by default package browsing and
+indexing are indeed a permissioned feature, the signing up process by
+itself is permissionless and it is only provided as an anti-spam measure
+as well as a way to fund the Repository development.</p>
+<p>Criteria such as undeletability automatic certification as well as
+license filters may be implemented for further permissionless market
+driven filtering as demand arises.</p>
+<h2 id="contracts">Contracts</h2>
+<h3 id="userrepository"><code>UserRepository</code></h3>
+<p>For each <a
+href="https://wiki.archlinux.org/title/PKGBUILD">pkgbase</a> users are
+assigned a personal namespace on which they can write progressive
+revisions of the package data.</p>
+<p>Application purchases are tied to a publisher-specific recipe
+revision.</p>
+<p>After being published with <a
+href="https://github.com/themartiancompany/pub"><code>pub</code></a>,
+applications can be installed and run with the <code>ur</code>
+command.</p>
+<p>Further details on publishing applications are available on the
+<code>pub</code> manual page.</p>
+<p>The <code>ur</code> command uses <a
+href="https://github.com/themartiancompany/aspe"><code>aspe</code></a>
+to locally retrieve the purchased build recipes.</p>
+<p>None of an application revision’s published data can be edited a
+posteriori.</p>
+<p>While revisions are progressive and by default the Ur will try to
+acquire the latest, developers are allowed to suggest users a specific
+<code>targetRevision</code> over others.</p>
+<h4 id="version-1.0">Version 1.0</h4>
+<p>The types of data users need to provide in order to publish an
+application on 1.0 repositories are:</p>
+<ul>
+<li><code>recipe</code>: the build recipe script repository, as an <a
+href="https://github.com/themartiancompany/evmfs">EVMFS</a> URI to an <a
+href="https://github.com/themartiancompany/evm-gnupg">EVM GPG
+signed</a>, zlib-compressed, tar archive, the signing key of which has
+been correctly published on the <a
+href="https://github.com/themartiancompany/evm-contracts-source-index">EVM
+Contracts’ Source Index</a> (<code>&lt;pkgbase&gt;.tar.xz.gpg</code>),
+containing a directory named the same as the <code>pkgbase</code> with
+in it at the very least the <a
+href="https://wiki.archlinux.org/title/PKGBUILD">PKGBUILD</a> and its
+license file; the directory can contain additional files as well such as
+<code>.install</code> files and patches; while the Ur is currently
+designed to only handle pacman binary packages, it must be noted that
+requirement is not written on stone.</li>
+<li><code>price</code>: the price, measured in wei, at which the
+application is being sold.</li>
+</ul>
+<p>For further informations about the application publishing process, in
+particular about revenue fees, consult the <a
+href="https://github.com/themartiancompany/pub"><code>pub</code></a>
+manual.</p>
+<p>The full Solidity contract source file is in the
+<code>contracts/UserRepository/1.0</code> directory.</p>
+<h4 id="version-1.1">Version 1.1</h4>
+<p>The main difference with version 1.0 is version 1.1 adds an optional
+<code>currency</code> address field which can be used to specify an <a
+href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20">ERC-20
+token</a> the publisher wants the application to be purchased with.</p>
+<p>This specific feature has been added in the context of the <a
+href="https://cloud.google.com">Google Cloud</a> and <a
+href="https://paypal.com">PayPal</a> sponsored “<a
+href="https://github.com/themartiancompany/seamless-transactions-infinite-possibilities-hackaton">Seamless
+transactions, infinite possibilities</a>” hackaton organized by <a
+href="hackaton.stackup.dev">StackUp</a>.</p>
+<p>The full Solidity contract source file is in the
+<code>contracts/UserRepository/1.1</code> directory.</p>
+<h3
+id="userrepositorypublishers"><code>UserRepositoryPublishers</code></h3>
+<p>The <code>UserRepositoryPublishers</code> contract allows publishers
+and developers to sign up as such in order to have the list of their
+published applications browsable and indexed.</p>
+<h4 id="version-1.0-1">Version 1.0</h4>
+<p>It provides the basic facilities to let publishers sign up to the
+Repository. The contract requires publishers and developers to pay a one
+time 10 ethers gas units anti-spam fee.</p>
+<p>So for example for the Ur Gnosis deployment the sign up fee is $10,
+while for the Dogechain deployment is 10 DOGE.</p>
+<p>The full Solidity contract source file is in the
+<code>contracts/UserRepositoryPublishers/1.0</code> directory.</p>
+</body>
+</html>
