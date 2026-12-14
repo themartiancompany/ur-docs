@@ -61,18 +61,14 @@ build-doc:
 	mkdir \
 	  -p \
 	  "build"
-	# sed \
-	#   "s/insert.version.here/$(_VERSION)/g" \
-	#   "variables.rst" > \
-	#   "build/variables.rst"; \
-        # _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
-	# _GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
-	# if [[ "$(_GITHUB_NS)" != ""  ]]; then \
-	#   sed \
-	#     "s|insert.domain.here|$${_GH_DOMAIN}|g" \
-	#     -i \
-	#     "build/index.variables.rst"; \
-	# fi
+	sed \
+	  "s/insert.version.here/$(_VERSION)/g" \
+	  "variables.rst" > \
+	  "build/variables.rst"; \
+	_HTTP_URL="$(_MAN_HTTP_URL)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	fi; \
 	cp \
 	  -r \
 	  "COPYING" \
@@ -81,6 +77,12 @@ build-doc:
 	  *".html" \
 	  *".tags" \
 	  "build"; \
+	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
+	  sed \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
+	    -i \
+	    "build/variables.rst"; \
+	fi; \
 	make \
 	  build-md-pandoc; \
 	make \
