@@ -24,7 +24,7 @@
 <div
    align="center">
   <a
-     href="https://github.com/themartiancompany/ur">
+     href="https://ur.humaninstrumentalityproject.org">
     <img
        src="https://ur.data.humaninstrumentalityproject.org/ur-overlappin.png"
        width="500"
@@ -32,7 +32,10 @@
   </a>
 </div>
 
-Here follows an index for the Ur documentation.
+Here follows an index for the
+[Ur](
+  https://ur.humaninstrumentalityproject.org)
+documentation.
 
 - [Architecture](
     Architecture.md),
