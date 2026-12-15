@@ -25,10 +25,19 @@
 #    If not, see <https://www.gnu.org/licenses/>.
 
 SHELL ?= bash
-_VERSION ?= 0.0.25
+_VERSION ?= 0.0.0
 _PROJECT=ur
-_MAN_DOMAIN ?= $(_PROJECT).docs.humaninstrumentalityproject.org
+_DATA_TYPE ?= docs
+_GHPAGES_CUSTOM_DOMAIN ?= true
+_DOMAIN_ROOT ?= humaninstrumentalityproject.org
+_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
+_DATA_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
+_GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-$(_DATA_TYPE)
+_GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
+_HTTP_URL ?= https://$(_DOMAIN)
+_DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
+HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
@@ -66,11 +75,17 @@ build-doc:
 	  "variables.rst" > \
 	  "build/variables.rst"; \
 	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
 	sed \
 	  "s|insert.domain.here|$${_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
+	sed \
+	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	  -i \
 	  "build/variables.rst"; \
 	cp \
@@ -81,16 +96,29 @@ build-doc:
 	  *".html" \
 	  *".tags" \
 	  "build"; \
-	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
+	for _file in *"tags.html"; do \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
-	    "build/variables.rst"; \
-	fi; \
+	    "build/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	done; \
 	make \
-	  build-doc-md-pandoc; \
+	  build-doc-md-$(HTML_GENERATOR); \
 	make \
-	  build-doc-rst-pandoc
+	  build-doc-rst-$(HTML_GENERATOR); \
+	cp \
+	  "build/README.html" \
+	  "build/index.html"; \
+	rm \
+	  -vf \
+	  "$${PWD}/build/"*".tags" \
+	  "$${PWD}/build/"*".tags.html" \
+	  "$${PWD}/build/"*".md" \
+	  "$${PWD}/build/"*".rst"
 
 build-doc-md-docutils:
 
@@ -195,8 +223,6 @@ build-gh-pages:
 
 	make \
 	  build-doc
-	ls \
-	  -lsh
 	git \
 	  init \
 	    "build" \
@@ -204,7 +230,7 @@ build-gh-pages:
 	      "gh-pages" || \
 	git \
 	  clone \
-	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-docs" \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
 	    --branch \
 	      "gh-pages" \
 	    "build" || \
@@ -215,7 +241,7 @@ build-gh-pages:
 	  remote \
 	    add \
 	      "origin" \
-	      "github:$(_GITHUB_NS)/$(_PROJECT)-docs" || \
+	      "github:$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" || \
 	true; \
 	git \
 	  -C \
@@ -226,13 +252,6 @@ build-gh-pages:
 	true; \
 	cd \
 	  "build"; \
-	cp \
-	  "README.html" \
-	  "index.html"; \
-	rm \
-	  -vf \
-	  "$${PWD}/"*.md \
-	  "$${PWD}/"*.rst; \
 	git \
 	  add \
 	    *".html" \
@@ -248,23 +267,10 @@ build-gh-pages:
 install-doc:
 
 	$(INSTALL_FILE) \
-	  "README.md" \
+	  $(MD_FILES) \
+	  $(RST_FILES) \
 	  -t \
-	  $(DOC_DIR)/README.man.md
-
-install-man:
-
-	$(_INSTALL_DIR) \
-	  "$(MAN_DIR)/man1"
-	if [[ ! -e "build" ]]; then \
-	  make \
-	    build-man; \
-	fi
-	for _file in $(MAN_FILES); do \
-          $(_INSTALL_FILE) \
-	    "$${PWD}/build/$${_file%.rst}" \
-	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
-	done
+	  $(DOC_DIR)
 
 publish: publish-gh-pages
 
@@ -291,4 +297,19 @@ uninstall-man:
 	    "$(MAN_DIR)/man1/$${_file%.rst}"; \
 	done
 
-.PHONY: build-man build-md-docutils build-md-pandoc build-rst-docutils build-rst-pandoc build-gh-pages install install-doc install-man publish publish-gh-pages uninstall uninstall-man
+_PHONY_TARGETS=\
+  build-doc \
+  build-doc-md-docutils \
+  build-doc-md-pandoc \
+  build-doc-rst-docutils \
+  build-doc-rst-pandoc \
+  build-gh-pages \
+  install \
+  install-doc \
+  install-man \
+  publish \
+  publish-gh-pages \
+  uninstall \
+  uninstall-man
+
+.PHONY: $(_PHONY_TARGETS)
