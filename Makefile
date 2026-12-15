@@ -65,10 +65,14 @@ build-doc:
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
 	  "build/variables.rst"; \
-	_HTTP_URL="$(_MAN_HTTP_URL)"; \
+	_HTTP_URL="$(_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	fi; \
+	sed \
+	  "s|insert.domain.here|$${_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
 	cp \
 	  -r \
 	  "COPYING" \
@@ -84,11 +88,11 @@ build-doc:
 	    "build/variables.rst"; \
 	fi; \
 	make \
-	  build-md-pandoc; \
+	  build-doc-md-pandoc; \
 	make \
-	  build-rst-pandoc
+	  build-doc-rst-pandoc
 
-build-md-docutils:
+build-doc-md-docutils:
 
 	cd \
 	  "build"; \
@@ -111,7 +115,7 @@ build-md-docutils:
 	    "$${PWD}/$${_file%.md}.html"; \
 	done
 
-build-md-pandoc:
+build-doc-md-pandoc:
 
 	cd \
 	  "build"; \
@@ -147,7 +151,7 @@ build-md-pandoc:
 	      "$${PWD}/$${_file%.md}.html"; \
 	done
 
-build-rst-docutils:
+build-doc-rst-docutils:
 
 	cd \
 	  "build"; \
@@ -162,7 +166,7 @@ build-rst-docutils:
 	    "$${PWD}/$${_file%.rst}.html"; \
 	done
 
-build-rst-pandoc:
+build-doc-rst-pandoc:
 
 	cd \
 	  "build"; \
