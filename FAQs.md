@@ -24,7 +24,7 @@
 Here follows a list of frequently asked
 questions about the
 [Ur](
-  https://github.com/themartiancompany/ur)
+  https://ur.humaninstrumentalityproject.org)
 application store.
 
 **Question**:
